@@ -7,7 +7,7 @@ use std::process::{Command, Stdio};
 use std::thread;
 
 /// Supported compiler distribution.
-pub const RELEASE: &str = "firtool-1.143.0";
+pub const RELEASE: &str = "firtool-1.162.0";
 
 fn compatible(output: &[u8]) -> bool {
     String::from_utf8_lossy(output).lines().any(|line| {
@@ -99,9 +99,9 @@ mod tests {
     use super::*;
     #[test]
     fn exact_release_only() {
-        assert!(compatible(b"CIRCT firtool-1.143.0"));
-        assert!(compatible(b"CIRCT firtool-1.143.0-30-gabc"));
-        assert!(!compatible(b"CIRCT firtool-1.143.01"));
+        assert!(compatible(b"CIRCT firtool-1.162.0"));
+        assert!(compatible(b"CIRCT firtool-1.162.0-30-gabc"));
+        assert!(!compatible(b"CIRCT firtool-1.162.01"));
     }
     #[test]
     fn roundtrip_and_diagnostics() {

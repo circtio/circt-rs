@@ -4,7 +4,7 @@ The `circt` crate verifies hardware MLIR and emits CIRCT bytecode using the
 same pinned compiler as the [other frontends](https://github.com/circtio/circt-workspace/tree/main).
 Its only library dependency is the Rust standard library.
 
-Install [firtool-1.143.0](https://github.com/llvm/circt/releases/tag/firtool-1.143.0)
+Install [firtool-1.162.0](https://github.com/llvm/circt/releases/tag/firtool-1.162.0)
 and put its bin directory on PATH. A sibling checkout can depend on the crate
 using the following Cargo dependency.
 

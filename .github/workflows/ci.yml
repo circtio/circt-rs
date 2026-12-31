@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/chisel-parity]
   pull_request:
   workflow_dispatch:
 
@@ -22,9 +22,9 @@ jobs:
           archive="$RUNNER_TEMP/circt.tar.gz"
           prefix="$RUNNER_TEMP/circt"
           curl --fail --location --silent --show-error --retry 3 \
-            https://github.com/llvm/circt/releases/download/firtool-1.143.0/circt-full-shared-linux-x64.tar.gz \
+            https://github.com/llvm/circt/releases/download/firtool-1.162.0/circt-full-shared-linux-x64.tar.gz \
             --output "$archive"
-          echo "09b4ad49823b8034c8d5906f7530d3c28b610933b7c213241437fa77422b7af6  $archive" | sha256sum --check
+          echo "6be43434f1fe1ed2f4438e820e3cd636fac551df7090d90db258f0ba223d1de9  $archive" | sha256sum --check
           mkdir -p "$prefix"
           tar -xzf "$archive" --strip-components=1 -C "$prefix"
           tool="$(find "$prefix" -path '*/bin/circt-opt' -print -quit)"
