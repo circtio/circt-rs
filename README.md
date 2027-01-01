@@ -5,12 +5,11 @@ same pinned compiler as the [other frontends](https://github.com/circtio/circt-w
 Its only library dependency is the Rust standard library.
 
 Install [firtool-1.162.0](https://github.com/llvm/circt/releases/tag/firtool-1.162.0)
-and put its bin directory on PATH. A sibling checkout can depend on the crate
-using the following Cargo dependency.
+and put its bin directory on PATH. Add the preview to your Cargo manifest.
 
 ```toml
 [dependencies]
-circt = { path = "../circt-rs", version = "=0.1.0-alpha.1" }
+circt = "=0.1.0-alpha.1"
 ```
 
 ```rust
