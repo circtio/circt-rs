@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, codex/chisel-parity]
+    branches: [main, codex/chisel-parity, codex/single-ruby-elaboration]
   pull_request:
   workflow_dispatch:
 
@@ -34,3 +34,5 @@ jobs:
           echo "LD_LIBRARY_PATH=$bin/../lib:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
       - name: Verify the frontend and bytecode round trips
         run: cargo test --locked
+      - name: Check the publishable archive
+        run: cargo package --locked

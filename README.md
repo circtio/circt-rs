@@ -9,7 +9,7 @@ and put its bin directory on PATH. Add the preview to your Cargo manifest.
 
 ```toml
 [dependencies]
-circt = "=0.1.0-alpha.1"
+circt = "=0.1.0-alpha.2"
 ```
 
 ```rust
